@@ -41,7 +41,7 @@ FRAME 'Permutation_<full screen name>'  [V · gap 64 · padding 64]  fill #EAF0F
 - Internal layer names: `Case` at every level; the row frame is `Permutations`; the title node is `Permutation Title`
 - **Link:** CONNECTOR `Permutation` · `#FAB900` · weight 5 · `ELBOWED` · magnet TOP on the board ·
   parent = SECTION. Flow links are `#4858E4` (`Diamond to Screen`, `Logic to Logic`) — do not confuse the two.
-  Pointer: SKILL.md Phase 4 step 5 + `board-grammar.md` §Link rule win — clone + re-point, else ask for Cmd+D (no connector in the file → the user draws one with Shift+C); never finish with an unattached VECTOR.
+  Pointer: SKILL.md Phase 4 step 5 + `board-layout-rules.md` §Link rule win — clone + re-point, else ask for Cmd+D (no connector in the file → the user draws one with Shift+C); never finish with an unattached VECTOR.
 - **Placement:** flow band `y≈977` · permutation band **`y≈12074`** (Accept Offer sub-flow sits at `y≈5073`) ·
   boards ordered by x following the screen order in the flow, ~178px apart
 - **Board width:** `n×375 + (n-1)×64 + 128` → 3 cols = 1381 · 4 cols = 1820 · **minimum = 1 column = 503** — a narrower slot is "no free span" (Phase 4 step 3). Pick the count that fits the free span

@@ -68,7 +68,7 @@ Boolean prop `Show Description#1:3` toggles the secondary line.
   > `figma.createConnector` is still blocked here, but that never mattered: this file already holds
   > FigJam nodes (CONNECTOR / SHAPE_WITH_TEXT) to clone from. **Do not fall back to `elbowLink`'s
   > VECTOR** unless the file has no connector at all — a vector looks right and silently never attaches.
-  > Pointer: SKILL.md Phase 4 step 5 + `board-grammar.md` §Link rule win — clone + re-point, else ask for Cmd+D (no connector in the file → the user draws one with Shift+C); never finish with an unattached VECTOR.
+  > Pointer: SKILL.md Phase 4 step 5 + `board-layout-rules.md` §Link rule win — clone + re-point, else ask for Cmd+D (no connector in the file → the user draws one with Shift+C); never finish with an unattached VECTOR.
 - Flow connectors are a different thing: `Primary Line` · `#384250` · weight 4 · **dashed 8,8** — those link screens to logic boxes, not to boards
 - **Placement:** screens sit at `y≈1000–2800`; every permutation board sits at **`y = 3562`** and they are ordered left→right by flow letter (`C.01` … `H.02`). Gap between neighbouring boards ≈ **240**
 - **Board width** grows with its widest row (no wrapping) — check `siblingBoards` and keep it inside the free span. Each Group is one row, so Phase 3's `กว้าง N จอ` = the Case count of the Group with the most Cases

@@ -4,7 +4,7 @@
 
 ## LEARN — teach Skill a new project / refresh its layout
 1. The user points at an existing permutation board for that project (URL / node id) + its FigJam if any. None given → ask `Skill ต้องใช้ Permutation Board ของโปรเจคนี้ 1 อัน — ส่งลิงก์มาได้เลย`; never walk the file to find one. The board turns out to belong to a project Skill already knows → say so and offer to refresh that project file instead.
-2. Read the board (a large one → Bridge, `contract-and-runtime.md` §4) → run `scripts/harvest-board.js` verbatim with `BOARD_HINT` = that board (+ `SCREEN_W` for a non-phone project) → capture **school + grammar**, described in words and ratios — store grammar, never per-screen geometry (geometry is measured live, or taken from the project file's defaults) — plus one exemplar's default cell/gap dimensions. What a harvest must capture: `board-grammar.md` §What the harvest must capture.
+2. Read the board (a large one → Bridge, `contract-and-runtime.md` §4) → run `scripts/harvest-board.js` verbatim with `BOARD_HINT` = that board (+ `SCREEN_W` for a non-phone project) → capture **school + grammar**, described in words and ratios — store grammar, never per-screen geometry (geometry is measured live, or taken from the project file's defaults) — plus one exemplar's default cell/gap dimensions. What a harvest must capture: `board-layout-rules.md` §What the harvest must capture.
 3. Harvest **Tier-3 packs** from the captions on the board (grouped by screen / component / module), verbatim.
 4. Draft `projects/<name>.md` from `projects/_template.md` → show the user in plain Thai what Skill learned (layout, รูปแบบเลข Case (เช่น "Case#1 ไม่มีเว้นวรรค") — never the style name, Groups, Case packs) → **the user confirms**.
    Sample of that summary (Thai, 3–4 lines, no node ids):
@@ -21,14 +21,14 @@
    - **Missing** — in the matrix, absent on the board → offer to add the cell
    - **Stale** — the base changed after the build (compare `baseNodeId` + date) → offer to refresh the caption
    - **Orphan** — on the board, not in the matrix → **report only, never delete**
-   - **Fill progress** — count `status:"spec"` vs `"designed"` per priority (designed = the cell holds real content beyond the Placeholder)
+   - **Fill progress** — count `status:"spec"` vs `"designed"` over the whole board, never split by Priority (designed = the cell holds real content beyond the Placeholder)
 4. Report in Thai, in exactly this shape; Cases by their library name, never by id. Example = the SKILL.md Phase 3 run, built with 14 Cases after the user cut MWA overdue + VAT (a cut is not persisted, so it returns as Missing), plus one Case the team added by hand:
 ```
 AUDIT Permutation Board "Permutation_…" — Case ที่ควรมี 15 · บน Permutation Board 15
 Missing 1 — มีในตาราง แต่ไม่มีบน Permutation Board: MWA overdue + VAT → เพิ่มให้ไหม
 Stale 1 — Key Screen ถูกแก้หลังสร้าง: Case#5 Fee charged → อัปเดต Description ให้ไหม
 Orphan 1 — มีบน Permutation Board แต่ไม่อยู่ในตาราง: Case#15 Biometric expired → แจ้งไว้เฉย ๆ ไม่ลบ
-Designed: High 3/4 · Medium 1/6 · Low 0/4
+Designed 4/14
 ```
 5. Each "→ …ไหม" is its own AskUserQuestion box, in that order: `ใช่ (แนะนำ)` · `ไม่ต้อง`. A count of 0 keeps its line (`Missing 0`) but gets no box.
 6. A yes → write through SKILL.md Phase 0 step 4 write probe, then Phase 4 (harvest, guard, kit), then Phase 5 Verify. That yes is the one exception to "never touch the team's boards" (user, 2026-11-20): on a board the team made (no stamp) Skill only adds the new cells the user said yes to — never edits, moves or deletes what is there.

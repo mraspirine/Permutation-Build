@@ -1,6 +1,6 @@
-# board-grammar — how permutation boards are laid out (Phase 4, Report lines for Phase 5)
+# board-layout-rules — how permutation boards are laid out (Phase 4, Report lines for Phase 5)
 
-> **This file is the cross-project grammar; project numbers belong in `projects/<name>.md`** — every project lays boards out differently, and a project named here is only an example.
+> **This file holds the layout rules every project shares; project numbers belong in `projects/<name>.md`** — every project lays boards out differently, and a project named here is only an example.
 > The real values (spacing · fonts · colors · structure) live only in **`projects/<name>.md` §Board anatomy**.
 > No data for that project yet → **run `scripts/harvest-board.js` on a board the team already made**, then record it in the project file (LEARN).
 
