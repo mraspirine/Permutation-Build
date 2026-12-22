@@ -8,6 +8,7 @@
 ## 2026-12-21 — ซ่อน Priority จากผู้ใช้ · เปลี่ยนชื่อ board-grammar เป็น board-layout-rules
 
 - **Priority ให้ Skill อ่านอย่างเดียว**: ตัดคอลัมน์ Priority ในตาราง Case · ยอด High / Medium / Low ในสรุปและ Report · บรรทัด "เริ่มออกแบบจาก … (High)" · AUDIT บอก Designed เป็นยอดรวม · ยังตั้งค่าและ stamp `must` / `should` / `edge` เหมือนเดิม board เก่าใช้ต่อได้ · แทนที่กฎแสดงผลของ 2026-10-23
+- **ยกเว้นเมื่อผู้ใช้ถามว่าควรออกแบบเคสไหนก่อน**: Skill ตอบโดยเรียงตาม Priority High → Medium → Low บอกระดับ เลข Case และเหตุผล บรรทัดละระดับ (2026-12-22)
 - **เปลี่ยนชื่อไฟล์** `references/board-grammar.md` → `references/board-layout-rules.md` (คนในทีมอ่านชื่อเดิมแล้วไม่รู้ว่าใช้ทำอะไร) · เนื้อกฎและชื่อหัวข้อเดิม · รายการเก่าด้านล่างยังใช้ชื่อเดิม
 
 ## 2026-11-20 — AUDIT เพิ่มช่องลง Permutation Board ของทีมได้เมื่อผู้ใช้ตอบใช่
