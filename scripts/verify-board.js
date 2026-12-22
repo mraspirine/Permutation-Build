@@ -1,3 +1,4 @@
+// ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md)
 // verify-board.js — the Phase 5 gate. Runs every Phase 5 check in one call.
 // Paste VERBATIM (up to the `node self-check` line) into use_figma / figma_execute after filling CONFIG (values come from
 // projects/<name>.md §Verify config). Returns { pass, failures[], stats } — scaffold is DONE only

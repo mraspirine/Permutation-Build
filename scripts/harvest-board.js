@@ -1,3 +1,4 @@
+// ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md)
 // harvest-board.js — read the layout style of a permutation board the team already made and return
 // the values that belong in projects/<name>.md (used by LEARN, and on every build: gate G1, SKILL.md
 // Phase 4 step 1).

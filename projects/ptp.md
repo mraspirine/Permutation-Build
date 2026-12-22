@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # Project: PTP (Paotang) — permutation profile
 
 > Learned 2026-09-21 (confirmed) from six team boards in `[Test Case] UI State & Edge Case Generator`, page `PTP`: two in section `Setting/CASA_Account/Edit-NickName` (**dialect A**) and four in section `KTB Account Linkage (New)` (**dialect B**).
@@ -121,7 +122,7 @@ FRAME 'Permutation:' / 'Permutation: <Name>'   [V · gap 0 · padding 0]  no fil
 
 ## Screen facts (business rules per screen — grown only when the user says จดไว้)
 > Phase 2 reads this FIRST and pre-buckets each row per SKILL.md Phase 2 step 1 (that step wins).
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
+> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — a row is proposed (Change Request, never written by Skill) only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
 | Screen (name pattern) | Case (`caseId`) | Rule (why it can/can't happen) | Learned |
 |---|---|---|---|
 

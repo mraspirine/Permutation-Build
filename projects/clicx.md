@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # Project: CLICX (PB) — permutation profile
 
 > Learned 2026-07-27 by harvesting `G.02-01.B` in `[Test Case] UI State & Edge Case Generator`, page `AI Test 02`, section `Home`.
@@ -128,7 +129,7 @@ Boolean prop `Show Description#1:3` toggles the secondary line.
 
 ## Screen facts (business rules per screen — grown only when the user says จดไว้)
 > Phase 2 reads this FIRST and pre-buckets each row per SKILL.md Phase 2 step 1 (that step wins). Rows below come from the team's notes on the boards.
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
+> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — a row is proposed (Change Request, never written by Skill) only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
 | Screen (name pattern) | Case (`caseId`) | Rule | Learned |
 |---|---|---|---|
 | `home` / `home / intelligent hub` | `screen/empty` | เข้าหน้า Home ได้แปลว่ามีบัญชี savings แล้ว → empty ทั้งจอเกิดไม่ได้ (empty รายส่วน เช่น widget ว่าง ยังมีได้) | 2026-08-11 |

@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # contract-and-runtime — the board contract + how to write to Figma (Phase 4–5, AUDIT)
 
 > Read §4–5 before the first Figma call (SKILL.md Phase 0 step 3), this whole file before the first build call of Phase 4 (SKILL.md Phase 4 step 4), and §2 before AUDIT on a stamped board.

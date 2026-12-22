@@ -1,9 +1,19 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # Changelog — figma-permutation-build
 
 บันทึกทุกการเปลี่ยนแปลงที่มีผลต่อพฤติกรรมของ skill เรียงใหม่ → เก่า
 (การแก้ README/เอกสารอย่างเดียวไม่ลงในนี้)
 
 ---
+
+## 2026-12-22 — Guardrail: the Skill cannot be edited or overwritten · a warning shows on every attempt
+
+Why: the user asked to stop people who use the Skill from overwriting it or ordering edits, and to show a warning (in English)
+- `references/governance.md` (new): locked files · six kinds of edit attempt · the warning, printed verbatim in English · Change Request · Maintainer mode (verified through GitHub, writes only in a clone of the repo)
+- `SKILL.md` §Guardrail (new) comes before every step · every point that used to write a file (จดไว้ · harvest differs from the project file · new Tier-3 id · new Component category · Case Library) now becomes a Change Request · References table shortened to stay under 25,000 characters
+- `learn-audit.md` LEARN: anyone can draft and use the draft in that conversation, only a Maintainer saves · `board-grammar.md` and `projects/*.md` point to the same rule
+- `MAINTAINERS.md` + `.github/CODEOWNERS` (new) · warning banner at the top of every Skill file · README: how to add a real lock on the machine and in the repo
+- Unchanged: Case enumeration · building and auditing Permutation Boards · script logic
 
 ## 2026-11-20 — AUDIT เพิ่มช่องลง Permutation Board ของทีมได้เมื่อผู้ใช้ตอบใช่
 

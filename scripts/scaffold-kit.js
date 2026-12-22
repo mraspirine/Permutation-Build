@@ -1,3 +1,4 @@
+// ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md)
 // scaffold-kit.js — factory prelude for Phase 4 build code.
 // PASTE THIS BLOCK FIRST inside the same figma_execute / use_figma call, then write the
 // project-specific build code below it using these factories. They encode the auto-layout

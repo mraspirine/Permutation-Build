@@ -1,6 +1,7 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # Project: NEXT (Krungthai NEXT) — permutation profile
 
-> Corrected against live boards (first harvest 2026-07-27). Keep updating as more boards are harvested.
+> Corrected against live boards (first harvest 2026-07-27). New harvests reach this file through a Change Request (`references/governance.md`).
 
 ## About / recognition
 - Product: Krungthai NEXT — Thai mobile banking (iOS-first)

@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # Project: TungNgern (ถุงเงิน) — permutation profile
 
 > Learned 2026-11-19 (LEARN) from file `TN - Core App` (`dZNbHEtRFY6vcsMlaxYcs7`), page `🚀  Summary - Thaipost`,
@@ -107,7 +108,7 @@ FRAME '<free name containing "Permutation">'   layoutMode NONE (free positioning
 
 ## Screen facts (business rules per screen — grown only when the user says จดไว้)
 > Phase 2 reads this FIRST: a case listed here for the current screen is pre-bucketed **⊘ with the stored reason**.
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut. Pointer: such a row's reason starts `user said:`.
+> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — a row is proposed (Change Request, never written by Skill) only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut. Pointer: such a row's reason starts `user said:`.
 > Pointer: SKILL.md Phase 2 step 1 wins — a `*` row covered by the shared Common Case page counts as มีแล้ว, not ⊘.
 
 | Screen (name pattern) | Case (`caseId`) | Rule (why it can/can't happen) | Learned |

@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # case-library — the 2-level case base (Tier 1 / Tier 2)
 
 > Read in Phase 1 (§Never a pack) and Phase 2 (Enumerate). Source: the team's **FigJam canonical library** (§Source at the bottom). Tier 3 (project-specific) lives in `projects/<name>.md`.

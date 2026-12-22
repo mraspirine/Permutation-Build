@@ -1,8 +1,9 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # board-grammar — how permutation boards are laid out (Phase 4, Report lines for Phase 5)
 
 > **This file is the cross-project grammar; project numbers belong in `projects/<name>.md`** — every project lays boards out differently, and a project named here is only an example.
 > The real values (spacing · fonts · colors · structure) live only in **`projects/<name>.md` §Board anatomy**.
-> No data for that project yet → **run `scripts/harvest-board.js` on a board the team already made**, then record it in the project file (LEARN).
+> No data for that project yet → **run `scripts/harvest-board.js` on a board the team already made**, then keep it as a LEARN draft (`governance.md` — Skill never writes the project file itself).
 
 ---
 
@@ -11,7 +12,7 @@
 **Never build a board from memory, from generic defaults, or from another project.** On every build:
 1. Find the board to harvest (`scan-cases.js` locates containers): the nearest sibling in the SECTION → else in the same FLOW. The flow has none → the project file's §Board anatomy defaults; if they were never verified in this file, harvest any team board in the file first
 2. **Run `scripts/harvest-board.js` verbatim** against it (replace `BOARD_HINT`; widen `SCREEN_W` for a tablet / desktop project). **Never hand-write a shortened version** — a shortened one drops sections (the links, typically) and then reports "no connector" for a project that clearly has one. The script exists precisely so nothing gets skipped.
-3. Compare with `projects/<name>.md` — if it differs or is missing, update the project file first (as grammar — words + ratios — never per-screen geometry), then build
+3. Compare with `projects/<name>.md` — if it differs or is missing, build from the harvest and put the difference in the Change Request (`governance.md` §3; as grammar — words + ratios — never per-screen geometry); never edit the project file
 4. **No board in the flow and no project-file defaults** → **ask the user**, do not guess
 
 ## What the harvest must capture (miss one and the board won't match the team's)
@@ -59,7 +60,7 @@ board                          ← name per project convention; fill/padding fro
 | **B · Grid-matrix** | Matrix of row=dimension × column=state · numbered sub-groups | Multi-dimensional cases / component-heavy screens |
 | **C · Section-per-tab** | Section bands separating zones · multiplied by tab / branch / partner / language | Several tabs or scenarios |
 
-Real boards **mix schools** — record the primary school and the mix in `projects/<name>.md`.
+Real boards **mix schools** — the primary school and the mix belong in `projects/<name>.md` (new finding → Change Request).
 
 ## Tool limitation (applies to every project)
 **A design file cannot create CONNECTOR nodes through the plugin API** — `figma.createConnector` is undefined. `clone()` on an existing connector **works in some design files and throws in others** — and the gate varies by FILE **and by RUNTIME**: in the NEXT test file the desktop Bridge throws on every clone while **`use_figma` clones the same connector successfully** (proven 2026-08-18); in the CLICX file the Bridge clone worked (2026-07-31) → **always try the clone in the active runtime first; on a throw, retry the clone in the OTHER runtime (`use_figma` ↔ Bridge)**; only when both refuse fall back per the Link rule below (step 5 ③: the user duplicates a connector with Cmd+D, or — no connector in the file — draws one with `Shift+C`; Skill then re-points it).

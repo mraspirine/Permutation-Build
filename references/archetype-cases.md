@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # archetype-cases — archetype → signature cases + permutation axes
 
 > Read at Phase 0 step 2 (§Several Key Screens) and in Phase 1–2. Use it to classify the base, then pull the cases that come with that screen type — on top of the component packs in `case-library.md`.

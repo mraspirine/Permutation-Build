@@ -1,3 +1,4 @@
+// ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md)
 // scan-cases.js v2 — inventory Permutation boards + case cells + fill status.
 // Paste VERBATIM into use_figma / figma_execute (wrapped in a function → top-level return OK), up to the
 // `// --- node self-check ---` line: the rest is a Node test that never runs inside Figma.

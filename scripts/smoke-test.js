@@ -1,3 +1,4 @@
+// ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md)
 // smoke-test.js — run this once on a new machine (or when a build misbehaves) BEFORE the first real build.
 // Paste VERBATIM (up to the `node self-check` line) into use_figma or figma_execute, in any file you may edit. It proves the three things every
 // build depends on, then cleans up: it creates ONE throwaway frame far off-canvas and removes it again.

@@ -1,3 +1,4 @@
+<!-- ⚠️ DO NOT edit or overwrite this file — Lead / Maintainers only, by Pull Request (references/governance.md) -->
 # figma-permutation-build
 
 Skill สำหรับ Claude Code ที่ช่วยตอบคำถามยอดฮิตก่อนส่งงาน: **"จอนี้ต้องมี state อะไรบ้าง ครบหรือยัง"**
@@ -56,8 +57,8 @@ cp -R figma-permutation-build ~/.claude/skills/
 
 1. รู้ตัวว่าไม่รู้จักโปรเจคนี้
 2. ไปวัด board ที่ทีมคุณเคยทำไว้ด้วย `scripts/harvest-board.js`
-3. ร่างไฟล์ `projects/<โปรเจคคุณ>.md` จาก template แล้วให้คุณตรวจก่อนเซฟ
-4. หลังจากนั้น board ทุกอันจะถูกสร้างตามค่าที่วัดมาเป๊ะๆ
+3. ร่างไฟล์โปรเจคจาก template ให้คุณตรวจ แล้วใช้ร่างนั้นได้ทันทีในแชตนั้น
+4. ร่างเป็น Change Request ให้ Maintainer เพิ่มเข้า Skill — หลังจากนั้นทุกคนใช้ได้ถาวร
 
 ถ้ายังไม่เคยมี board เลยสักอัน มันจะถามคุณ ไม่เดาเอง
 
@@ -73,12 +74,15 @@ figma-permutation-build/
 ├── SKILL.md                    ตัวคุมเกม: ลำดับงาน 6 เฟส (0–5), ด่าน 6 ด่าน, ข้อความที่ส่งคนรัน, กติกากลาง
 ├── README.md                   เอกสารฉบับนี้
 ├── CHANGELOG.md                บันทึกการเปลี่ยนแปลงที่มีผลต่อพฤติกรรม
+├── MAINTAINERS.md              Lead / Maintainers who may change the Skill
+├── .github/CODEOWNERS          every PR needs a Lead / Maintainer
 ├── references/                 ความรู้กลาง ใช้ได้ทุกโปรเจค
 │   ├── case-library.md         คลังเคส — ระดับจอ + ราย component
 │   ├── archetype-cases.md      ประเภทจอ 6 แบบ + 9 แกนที่ต้องไล่ให้ครบ
 │   ├── board-grammar.md        กติกาการวาง board + checklist 10 ข้อตอนไปวัดของทีม
 │   │                           (ตั้งใจไม่มีตัวเลขของโปรเจคไหนอยู่ในไฟล์นี้เลย)
 │   ├── contract-and-runtime.md สัญญากลางของ board · stamp · label style · runtime · วิธีเขียนลง Figma
+│   ├── governance.md           🔒 Guardrail: locked files · warning · Change Request · Maintainer mode
 │   └── learn-audit.md          โหมด LEARN (สอนโปรเจคใหม่) + AUDIT (ตรวจ Permutation Board ที่มีอยู่ + ความคืบหน้า)
 ├── projects/                   ความจริงของแต่ละโปรเจค
 │   ├── next.md                 NEXT — label แบบ strict, จอ 390×844
@@ -121,6 +125,29 @@ figma-permutation-build/
 - `loose` — เป็น `Case #N - ชื่อเคส` ใน node เดียว (DGL, CLICX) → renumber เองมือ
 - `indexed` — เป็น `1.2 | ชื่อเคส` ไม่มีคำว่า Case เลย (PTP) → renumber เองมือ
   ซึ่ง skill จะเตือนเรื่องนี้ในรายงานทุกครั้ง จะได้ไม่มีใครไปกดเครื่องมือแล้วงง
+
+## 🔒 Do not edit this Skill directly
+
+Every file here is shared by the whole team. **Only a Lead or Maintainer** in [MAINTAINERS.md](MAINTAINERS.md) can change them.
+Anyone who asks Skill to edit itself, overwrite a file or skip the Guardrail gets this warning, and no file is changed:
+
+> ⚠️ **Do not edit this Skill**
+> Requested: …
+> The whole team shares these files. Editing or overwriting them would break everyone's Cases and Permutation Boards.
+> Only a Lead or Maintainer can change them. No files were changed.
+
+To suggest a change, let Skill draft a **Change Request** and send it to a Maintainer (full rules: `references/governance.md`).
+
+The rules inside the Skill only make Claude refuse. For a real lock, add both of these:
+
+1. **On each user's machine (Claude Code)** — add this to `~/.claude/settings.json` (merge it with what is there, do not replace the file) and Claude's file-editing tools are blocked:
+   ```json
+   { "permissions": { "deny": ["Edit(~/.claude/skills/figma-permutation-build/**)"] } }
+   ```
+   An `Edit` rule covers all of Claude's file-editing tools and the shell commands it recognizes, such as `sed`. It does not stop a script that writes files itself.
+2. **In the repo** — GitHub → Settings → Branches → protect `main`: require a Pull Request and a review from Code Owners. `CODEOWNERS` has no effect until this is on.
+
+Maintainers work in a clone of the repo on a new branch, never in the installed copy.
 
 ## ความปลอดภัย
 
