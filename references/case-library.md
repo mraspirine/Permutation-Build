@@ -5,7 +5,7 @@
 > **How to use:** whichever components Phase 1 found on the base → pull their packs from §L2 (plus chained packs). Whatever archetype it is → pull the screen-level states from §L1 and `archetype-cases.md`. Every case carries: `id` · level · tier · opt-in · caption.
 > **Row ids inside a pack are derived, never invented**: `<pack>/<row name in kebab-case>` — `textfield/focus`, `image/asset-load-fail`, `text/maximum-characters`. No abbreviations, no re-wording. Rows whose name is Thai or carries a slash have their id written out in **§Row ids that cannot be derived** below.
 > `knownCaseIds` for G5 = every L1 id + every `tmpl/*` id + the row ids this run actually used.
-> `opt-in` means the case does not apply to every screen (the FigJam sticky marks it `(specific)` / `(Optional)`) → propose it as 🟠 Medium / 🟡 Low (the user can trim it at Confirm; never its own question box).
+> `opt-in` means the case does not apply to every screen (the FigJam sticky marks it `(specific)` / `(Optional)`) → propose it with Priority `should` / `edge` (the user can trim it at Confirm; never its own question box).
 >
 > **Why captions stay verbatim** (the rule is SKILL.md Phase 2 step 3): one situation worded two ways ("Session timeout" on one board, "Network reconnect" on its sibling) makes the boards impossible to compare.
 >
@@ -158,8 +158,8 @@ Attach only when the flow actually uses them. Each takes a parameter (in the las
 - **A separate screen in the flow is not a reason.** A loading / error screen elsewhere in the flow (CLICX `B.03-01.A | loading state`, `C.01-01.A | API error`) does not make this Key Screen's Loading / Error Cases มีแล้ว — only a Permutation Board does (this base's own, or the flow's shared one). The Cases stay (user, 2026-11-19); a project file may say otherwise.
 - **Group of a minted detail row**: a minted Case that is a detail row on the Key Screen (MWA overdue + VAT, fee, memo, fields) goes in `Bill Detail` (the project's detail Group) — never a new Group named after the pack or the biller; take a sibling board's Group title only when the Case is the same kind as that Group. Inside a Group, order the Cases as the Key Screen's rows run, top → bottom (fee, memo, then pack-derived rows such as Multiple fields, MWA).
 
-## Priority (defaults when proposing the matrix)
-🔴 **High** breaks the flow / user stuck / money at risk · 🟠 **Medium** clearly worse but not blocking · 🟡 **Low** rare (stamps keep `must` / `should` / `edge`)
+## Priority (internal — stamped for Skill to read, shown only when the user asks what to design first: SKILL.md §How to talk)
+**High** (`must`) breaks the flow / user stuck / money at risk · **Medium** (`should`) clearly worse but not blocking · **Low** (`edge`) rare
 **Fintech modifier:** cases about the money outcome (amount, fee, payable, balance, double submission) move up one level — not every row of a payment or confirmation screen; idempotency and mid-transaction timeout are always High. The modifier applies to Tier-3 rows too: a Case whose caption names the payable amount, fee or discount outcome (Zero payable · Fee charged · Coupon expired at confirm) is High.
 **Defaults by kind:** Image pack rows (asset load fail, Ratio & Sizing) and opt-in Screen State rows (Scrolled, Large screen) are Low · a value-⚠️ detail row that is not a money outcome (No memo, Multiple fields) is Medium.
 **Case numbers**: the rule is SKILL.md Phase 2 step 6; a project that numbers differently says so in `projects/<name>.md`. Why: Top-Up 29.1 was numbered by priority and read `Case#1 · #2 · #10` in one row (2026-08-18).

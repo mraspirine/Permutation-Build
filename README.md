@@ -76,7 +76,7 @@ figma-permutation-build/
 ├── references/                 ความรู้กลาง ใช้ได้ทุกโปรเจค
 │   ├── case-library.md         คลังเคส — ระดับจอ + ราย component
 │   ├── archetype-cases.md      ประเภทจอ 6 แบบ + 9 แกนที่ต้องไล่ให้ครบ
-│   ├── board-grammar.md        กติกาการวาง board + checklist 10 ข้อตอนไปวัดของทีม
+│   ├── board-layout-rules.md   กติกาการวาง board + checklist 10 ข้อตอนไปวัดของทีม
 │   │                           (ตั้งใจไม่มีตัวเลขของโปรเจคไหนอยู่ในไฟล์นี้เลย)
 │   ├── contract-and-runtime.md สัญญากลางของ board · stamp · label style · runtime · วิธีเขียนลง Figma
 │   └── learn-audit.md          โหมด LEARN (สอนโปรเจคใหม่) + AUDIT (ตรวจ Permutation Board ที่มีอยู่ + ความคืบหน้า)

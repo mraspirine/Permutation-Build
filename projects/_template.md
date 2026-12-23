@@ -10,7 +10,7 @@
 
 ## Board anatomy — **harvested <date>** (from board `<example board name>`)
 > Fill this in from the output of `scripts/harvest-board.js` — **never copy it from another project**; every project lays boards out differently.
-> The 10 items that must be captured are listed in `references/board-grammar.md`.
+> The 10 items that must be captured are listed in `references/board-layout-rules.md`.
 
 ```
 <paste the harvested shell here: levels / auto-layout direction / gap / padding / fill / parent>
@@ -27,7 +27,7 @@
 - Internal layer names: <...>
 - **Link:** kind <CONNECTOR / VECTOR / none> · color · weight · line type · endpoints (which node, which magnet)
 - **Placement:** flow band vs permutation band · parent = <SECTION / PAGE> · what orders the boards
-- **Board width:** the formula for choosing a column count that avoids overlapping neighbours · the minimum width (one column), which `board-grammar.md` §Scaffold stops reads
+- **Board width:** the formula for choosing a column count that avoids overlapping neighbours · the minimum width (one column), which `board-layout-rules.md` §Scaffold stops reads
 
 ## Layout (school and conventions)
 - **School:** <A / B / C / mixed — which is primary, what is mixed in>

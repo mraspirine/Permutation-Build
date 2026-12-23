@@ -4,7 +4,7 @@ description: |
   Enumerate permutations / states / edge cases for a screen, then (on request) scaffold a real
   Permutation board in Figma. Reads the base screen → detects archetype and the components on it →
   enumerates cases at 2 levels (screen-wide + per-component) from the team's permutation library →
-  proposes a prioritized matrix to trim (stop here for just the case list, nothing is written) →
+  proposes a Case table to trim (stop here for just the case list, nothing is written) →
   scaffolds the board: Case#N labels + empty screen slots, laid out the way that project lays out
   boards (flow+link / grid-matrix / section-per-tab). AUDIT mode reports fill progress.
   It never designs the screens inside the Cases — scaffold only.
@@ -19,7 +19,7 @@ compatibility: "Reading the base and writing the scaffold work through the offic
 
 ## About
 - **Role**: Permutation planner — enumerate a base screen's cases from the team's library and scaffold its board on canvas.
-- **Version**: 2026-11-20 (history in CHANGELOG.md)
+- **Version**: 2026-12-21 (history in CHANGELOG.md)
 - **Author / Editor**: DX Gang
 - **Maintenance**: behavior changes bump this date + add a CHANGELOG entry; doc-only edits don't.
 
@@ -30,7 +30,7 @@ compatibility: "Reading the base and writing the scaffold work through the offic
 The user is a designer, not this skill's maintainer. Every message shows only **what Skill saw · what Skill proposes · what the user must decide**, in the words of the team's user-guide deck (Figma Slides `DcZuIPb5M4BuCrJPyfdpSU`) — never invent synonyms.
 - **Voice**: `Skill` is the subject, never "ผม" ("Skill อ่าน Key Screen แล้ว" · "Skill ยังไม่รู้จัก" · "Skill ไม่เดาเอง"); the user is `ผู้ใช้ Skill` / `Designer`. Short sentences; English term first, Thai gloss after it the first time a reader may not know it
 - **Words**: `Key Screen` (the base) · `Permutation Board` (always in full) · `Connector Line` (the link) · `Case` / `Cases` · `Group` (`Error Handling` · `Coupon State` · `Screen State` · `Component` …) · `Archetype (ประเภทจอ)` · `Case Library` · `Common Case` · `Placeholder` · `Confirm` · `Verify` · `Report` · `BA` · AUDIT: `Missing` / `Stale` / `Orphan` + Thai gloss
-- **Priority**: icon + English word in table cells — `🔴 High` · `🟠 Medium` · `🟡 Low` (never ⚪ — renders as a hollow glyph); no Thai gloss needed
+- **Priority stays hidden unless asked**: stamp it; never print it unprompted (no column, icon, level word or count in a table, Report or on the board). Only when the user asks what to design first (`ควรออกแบบเคสไหนก่อน`) → answer by level, High → Medium → Low: `High — Case#1, #4: <why>`, one line per level
 - **⚠️ in chat** = the emoji ⚠️ (never the bare text glyph) as a short tag in front of the Case in the Case table (`⚠️ ยืนยันค่า` · `⚠️ ยืนยัน target` · `⚠️ แถวส่วนลด` · `⚠️ ข้อ N` = waits on Confirm question N), defined once per message: `⚠️ = ต้องยืนยันกับ BA ก่อน`. On the board only ⚠️, opening a warning clause (`⚠️ ยืนยันค่า`); the rest of a caption is plain text in the project file's grammar
 - **Never printed**: node ids (the Report link aside) · gate names (G0–G5) · tier / level (`T1`, `S/C`) · case ids (`coupon/none`) · label style (`strict`) · script names · bucket marks (✓ ✗ ⊘) · counts of any of these or of what Skill scanned. They live in stamps, `projects/<name>.md` and script JSON, shown only when asked ("ขอดูผล Verify"). **Layer names ARE printed**, with a Thai gloss when the name alone is unclear: `Transaction (การ์ด จาก→ไปยัง)`
 - **Questions**: one decision per AskUserQuestion box, recommended option first marked `(แนะนำ)`, in the Phase 3 order. An answer that changes the table → show the new table briefly before the next box
@@ -90,8 +90,8 @@ Read the signals in this order: **screen / section / board naming → sibling bo
 1. **First, read `projects/<name>.md` §Screen facts** and pre-bucket its rows for this screen (and `*` rows whose condition holds in THIS flow): a `*` row whose reason is "covered by the flow's shared board" → ✓ มีแล้ว, once Phase 1 found that board in THIS flow · a row whose component is not on screen → skip (step 2 leaves it out) · every other row → **⊘ with the stored reason**.
 2. Pull from `case-library.md` + `archetype-cases.md`: **L1** archetype states + FigJam Screen group + the 9 axes · **L2** the **whole pack** of each component found + chained packs (Date Picker → Calendar / Roller) · **Tier 2** templates the flow uses (parameterized) · **Tier 3** from the project file. **Multiply** only along axes the project file declares (device / language / branch / partner / stage), never the full cartesian. A pack whose component is not on screen is neither pulled nor listed.
 3. **Copy captions verbatim** (GUARD) — a library or Tier-3 Case keeps its `id` and caption character for character; never re-word, translate, shorten or merge. Components by the team's names (component → category map), never your own. Row ids derived per the library, never invented. New situation → mint a Tier-3 id per `case-library.md` §Enumeration guards → pre-build question; recurring → propose a library addition.
-4. **Walk every row into exactly one bucket** (GUARD: an unbucketed row is a dropped Case — never skip silently): ✓ exists (this base's board, the flow's shared board, or `screen/default` when the base is that state) · ✗ missing + priority · ⊘ N/A + a reason you can point at (visible on screen — no list, no money input — or a §Screen facts row; `case-library.md` §Enumeration guards). A **business-assumption** Case ("this list is never empty") is ✗ + a pre-build question (`⚠️ ข้อ N`), never ⊘. **Business values** (fees, limits) come from the brief, else `⚠️ ยืนยันค่า` on the caption — never invent numbers.
-5. **Assign Priority** per `case-library.md` §Priority (defaults by kind, fintech modifier, stamp values).
+4. **Walk every row into exactly one bucket** (GUARD: an unbucketed row is a dropped Case — never skip silently): ✓ exists (this base's board, the flow's shared board, or `screen/default` when the base is that state) · ✗ missing · ⊘ N/A + a reason you can point at (visible on screen — no list, no money input — or a §Screen facts row; `case-library.md` §Enumeration guards). A **business-assumption** Case ("this list is never empty") is ✗ + a pre-build question (`⚠️ ข้อ N`), never ⊘. **Business values** (fees, limits) come from the brief, else `⚠️ ยืนยันค่า` on the caption — never invent numbers.
+5. **Assign Priority** (internal — stamps only) per `case-library.md` §Priority.
 6. **Number ✗ rows in board reading order** — group by group, top→bottom, then left→right (`1..k` per Group where the project restarts, e.g. CLICX); GUARD: never by priority. Keep the Case# ↔ caseId map for the run (stamps + G5).
 
 ### Phase 3 — Confirm ◄ stopping point
@@ -106,14 +106,14 @@ Skill อ่าน Key Screen "Payment Confirmation" แล้ว ถ้าอ�
 | Error, Retry, Server down, Session timeout อยู่ใน Permutation Board กลาง "Common Handling" | ไม่ใส่ซ้ำ |
 | ยังไม่รู้จัก Transaction (การ์ด จาก→ไปยัง), Text Information (แถวรายละเอียด) | ถามในข้อ 1 |
 
-เสนอ 15 Cases — High 4 · Medium 7 · Low 4 · ⚠️ = ต้องยืนยันกับ BA ก่อน
-| Case# | Group | Case | Priority |
-|---|---|---|---|
-| Case#1 | Coupon State | ⚠️ แถวส่วนลด · No coupon — กรณีไม่ใช้คูปอง | 🔴 High |
-| Case#5 | Bill Detail | ⚠️ ยืนยันค่า · Fee charged — กรณีมีค่าธรรมเนียม > 0 บาท | 🔴 High |
-| Case#8 | Bill Detail | ⚠️ ข้อ 2 · MWA overdue + VAT — กรณีค้างชำระเกิน 1 เดือน มี VAT | 🟠 Medium |
-| Case#9 | Screen State | Full screen loading — กรณีโหลดทั้งจอ (spinner) | 🟠 Medium |
-| Case#15 | Button | Button interaction states — กรณีปุ่ม Default / Pressed / Disabled | 🟠 Medium |
+เสนอ 15 Cases · ⚠️ = ต้องยืนยันกับ BA ก่อน
+| Case# | Group | Case |
+|---|---|---|
+| Case#1 | Coupon State | ⚠️ แถวส่วนลด · No coupon — กรณีไม่ใช้คูปอง |
+| Case#5 | Bill Detail | ⚠️ ยืนยันค่า · Fee charged — กรณีมีค่าธรรมเนียม > 0 บาท |
+| Case#8 | Bill Detail | ⚠️ ข้อ 2 · MWA overdue + VAT — กรณีค้างชำระเกิน 1 เดือน มี VAT |
+| Case#9 | Screen State | Full screen loading — กรณีโหลดทั้งจอ (spinner) |
+| Case#15 | Button | Button interaction states — กรณีปุ่ม Default / Pressed / Disabled |
 
 ตัดออก: มีแล้ว / ใช้กับจอนี้ไม่ได้
 | Case | เหตุผล |
@@ -139,7 +139,7 @@ Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Pay
 - **Case table** = every ✗ row, numbered per Phase 2 step 6; `Group` = the Group titles + order of the nearest sibling Permutation Board in THIS flow (scan-cases `groups`; else the project file's categories in file order), never a board on another page; ⚠️ tags as in §How to talk. GUARD: print every ✗ row — never "…" or "and N more".
 - **ตัดออก** = every ✓ and ⊘ row, one table row per reason, each reason starting `มีแล้ว` or `ใช้กับจอนี้ไม่ได้`; Cases by their library EN name. GUARD: **a pulled pack never disappears** — this is the coverage check; the user can still object. A §Screen facts row whose reason starts `user said:` reads `ใช้กับจอนี้ไม่ได้ — ผู้ใช้ Skill บอกไว้ <วันที่> ว่า…`; any other ⊘ row `ใช้กับจอนี้ไม่ได้ — <reason in Thai>`.
 - **Confirm table** = only ⚠️ that change *whether a Case exists or where it goes*: unmapped Component category · business-assumption Case · newly minted Tier-3 id · CTA target if Phase 1 found CTA buttons (answer → each Case's Description in the project's grammar · one-line captions folded in · unknown → `⚠️ ยืนยัน target` on the caption) · placement with a real choice. **Value ⚠️ (fee amount, field count, hide-or-not) are never asked**; confirming with BA is the Designer's job. None → `Confirm ก่อนสร้าง Permutation Board — ไม่มีข้อค้าง`, only boxes ① and ⑤.
-- **Placement** = one sentence: Section by name, position vs the Key Screen, columns — never coordinates (`กว้าง N จอ` = columns per `projects/<name>.md` Board width — NEXT fits the free span, CLICX = the longest Group; Phase 4 step 3 re-checks). A shared band elsewhere in the project's ordering, or no free span (test: `board-grammar.md` §Scaffold stops) → a Confirm row with the trade-off in plain words.
+- **Placement** = one sentence: Section by name, position vs the Key Screen, columns — never coordinates (`กว้าง N จอ` = columns per `projects/<name>.md` Board width — NEXT fits the free span, CLICX = the longest Group; Phase 4 step 3 re-checks). A shared band elsewhere in the project's ordering, or no free span (test: `board-layout-rules.md` §Scaffold stops) → a Confirm row with the trade-off in plain words.
 
 **Then the boxes, in this order** (① and ⑤ always, unless §Sibling copy stopped the run; skip ②–④ when they do not apply; ①–④ reuse the Confirm-table wording):
 | Box | Asks | Options — recommended first |
@@ -157,24 +157,23 @@ Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Pay
 ### Phase 4 — Scaffold
 1. **Pass G0, then harvest (G1), every build** (GUARD: guessed styles got pilots rejected twice):
    - No write probe in Phase 0 → run Phase 0 step 4 now.
-   - Run `scripts/harvest-board.js` once (set `BOARD_HINT`, + `SCREEN_W` for a non-phone project) on the board `references/board-grammar.md` §Hard rule picks.
-   - Harvest differs from the project file → follow it, record the variant per `references/board-grammar.md` §Hard rule step 3 (what to capture: §What the harvest must capture).
+   - Run `scripts/harvest-board.js` once (set `BOARD_HINT`, + `SCREEN_W` for a non-phone project) on the board `references/board-layout-rules.md` §Hard rule picks.
+   - Harvest differs from the project file → follow it, record the variant per `references/board-layout-rules.md` §Hard rule step 3 (what to capture: §What the harvest must capture).
    - Count the base's nodes as `verify-board.js` does → G5 `expectedBaseNodes`: `let c=0;(function w(n){c++;if('children' in n)n.children.forEach(w)})(base)`.
-2. **Compare the confirmed set with sibling boards** (sibling-duplicate test: `board-grammar.md` §Scaffold stops); it fires → **stop and ask** `Case ชุดนี้เกือบเหมือน Permutation Board ของจอ "…" — ยังสร้างต่อไหม`; cannot compare → never pass silently.
-3. **Place the board** where box ④ chose, else in the base's **direct parent SECTION** (its Connector Line too). GUARD: **no room (test: `board-grammar.md` §Scaffold stops) → STOP and ask** `ใน Section "…" ที่ว่างไม่พอสำหรับ Permutation Board กว้าง N จอ — วางที่ไหนดี` — never squeeze, resize the team's section, or relocate silently.
+2. **Compare the confirmed set with sibling boards** (sibling-duplicate test: `board-layout-rules.md` §Scaffold stops); it fires → **stop and ask** `Case ชุดนี้เกือบเหมือน Permutation Board ของจอ "…" — ยังสร้างต่อไหม`; cannot compare → never pass silently.
+3. **Place the board** where box ④ chose, else in the base's **direct parent SECTION** (its Connector Line too). GUARD: **no room (test: `board-layout-rules.md` §Scaffold stops) → STOP and ask** `ใน Section "…" ที่ว่างไม่พอสำหรับ Permutation Board กว้าง N จอ — วางที่ไหนดี` — never squeeze, resize the team's section, or relocate silently.
 4. **Read `references/contract-and-runtime.md` in full, then build per its §6**. Never touch the base or the team's boards.
-5. **Connector Line** (if the project links): clone a healthy team CONNECTOR, re-point it — `references/board-grammar.md` §Link rule. Both runtimes refuse, or no connector in the file → ask the user with the exact Thai line in §Link rule step 5. Its id → G5 `linkId` (unattached, capless or mis-anchored fails).
+5. **Connector Line** (if the project links): clone a healthy team CONNECTOR, re-point it — `references/board-layout-rules.md` §Link rule. Both runtimes refuse, or no connector in the file → ask the user with the exact Thai line in §Link rule step 5. Its id → G5 `linkId` (unattached, capless or mis-anchored fails).
 
 ### Phase 5 — Verify + Report
 1. Run `scripts/verify-board.js` with CONFIG = `projects/<name>.md` §Verify config + per-run values the project file cannot hold — `boardId` · `expectedCases` · `baseNodeId` + `expectedBaseNodes` (from G1) · `linkId` (Phase 4 step 5) + `linkCaps` (harvest `incomingLinks[].caps`, else the project file's) · `knownCaseIds` (rule: `case-library.md` header). **Done only when `pass: true` AND `stats.skipped` is empty** (a project without links: it may hold only the link check, plus the step 4 line); still failing after 3 fix rounds → report it with step 4's Verify line, never as done. GUARD: never hand-write a subset of the checks.
 2. **Screenshot the board** and compare it with the confirmed Cases (script = structure, screenshot = looks); a mismatch → fix, re-run Verify, screenshot again, at most 3 rounds, then report what still looks wrong.
-3. Report — 3 lines (the Phase 3 example after the user cut Case#8):
+3. Report — 2 lines (the Phase 3 example after the user cut Case#8):
 ```
-สร้าง Permutation Board แล้ว 14 Cases (High 4 · Medium 6 · Low 4) · Verify ผ่านครบทุกข้อ
+สร้าง Permutation Board แล้ว 14 Cases · Verify ผ่านครบทุกข้อ
 🔗 figma.com/design/…?node-id=…
-เริ่มออกแบบจาก Case#1 #3 #4 #5 ก่อน (High)
 ```
-4. Add only the lines that apply, worded as in `board-grammar.md` §Scaffold stops: label style · sibling comparison · no links · Verify fails.
+4. Add only the lines that apply, worded as in `board-layout-rules.md` §Scaffold stops: label style · sibling comparison · no links · Verify fails.
 5. After the run: add newly minted Tier-3 ids and newly answered component categories to `projects/<name>.md` (no project file yet → offer LEARN to keep them, with any จดไว้ rows).
 
 ---
@@ -189,7 +188,7 @@ Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Pay
 | `projects/<name>.md` | §About · §Board anatomy · Board width · component → category · Tier-3 packs · §Screen facts · §Verify config |
 | `references/archetype-cases.md` | archetypes, signature cases, the 9 axes, §Several Key Screens, §Sibling copy |
 | `references/case-library.md` | Tier 1/2 captions, row ids, chains, §Never a pack, §Enumeration guards, §Priority, `knownCaseIds` |
-| `references/board-grammar.md` | §Hard rule (harvest), §What the harvest must capture, cross-project rules, §Link rule, §Scaffold stops |
+| `references/board-layout-rules.md` | §Hard rule (harvest), §What the harvest must capture, cross-project rules, §Link rule, §Scaffold stops |
 | `references/contract-and-runtime.md` | board contract, stamps (§2), runtimes and call rules (§4–5), build recipe (§6) |
 | `references/learn-audit.md` | LEARN and AUDIT steps, AUDIT Report shape and boxes |
 | `scripts/*.js` | the scripts the steps name; `smoke-test.js` proves write, stamp and guard on a new setup (README) |
