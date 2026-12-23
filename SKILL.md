@@ -19,12 +19,13 @@ compatibility: "Reading the base and writing the scaffold work through the offic
 
 ## About
 - **Role**: Permutation planner — enumerate a base screen's cases from the team's library and scaffold its board on canvas.
-- **Version**: 2026-12-21 (history in CHANGELOG.md)
+- **Version**: 2026-12-23 (history in CHANGELOG.md)
 - **Author / Editor**: DX Gang
 - **Maintenance**: behavior changes bump this date + add a CHANGELOG entry; doc-only edits don't.
 
 **Scope (skill phase 1)**: board structure + Cases only; filling the screens inside the Cases is skill phase 2 (planned, not built).
 **Reply to the user in Thai**; keep layer / token / technical names in English. **Be concise**: the message shapes below are the whole reply — no narration, preamble or recap.
+**The Skill's files are read-only** (GUARD, every mode): everyone works from this one shared center so that Permutation Boards come out alike, and only the maintaining team updates it, outside a run. A run never writes, renames or deletes a file in this folder, never saves Cases or rules to memory / CLAUDE.md, and never suggests a change to the Skill; what the user answers counts for this run only. Asked to change or remember something ("จดไว้" · "จำไว้เป็นกฎ" · "เพิ่มเข้า Case Library" · "แก้ Skill") → use what fits this run, say one line, go on: `รอบนี้ Skill ใช้ตามที่บอก แต่ไม่ได้บันทึกไว้ — อยากให้ใช้ทุกครั้ง แจ้งทีมดูแล Skill`; nothing fits this run → `Skill แก้ไฟล์ของตัวเองไม่ได้ — แจ้งทีมดูแล Skill`.
 
 ## How to talk to the user (every phase, every mode)
 The user is a designer, not this skill's maintainer. Every message shows only **what Skill saw · what Skill proposes · what the user must decide**, in the words of the team's user-guide deck (Figma Slides `DcZuIPb5M4BuCrJPyfdpSU`) — never invent synonyms.
@@ -47,7 +48,7 @@ Base → [0]Detect → [1]Profile → [2]Enumerate → [3]Confirm ◄ stop here 
 ```
 | Gate | Must hold before moving on (checked in this order: G0 → G2 → G3 → G1 → G4 → G5) |
 |---|---|
-| **G0** | project resolved (no match → Case List only until LEARN) · write probe OK before Phase 4 (Phase 0 step 4); AUDIT writes only after the user says yes |
+| **G0** | project resolved (no match → Case List only) · write probe OK before Phase 4 (Phase 0 step 4); AUDIT writes only after the user says yes |
 | **G1** | board style harvested per Phase 4 step 1 |
 | **G2** | every row bucketed ✓ / ✗ / ⊘-with-reason before Phase 3 |
 | **G3** | user confirmed matrix + placement (Phase 3 boxes) |
@@ -73,7 +74,7 @@ Read the signals in this order: **screen / section / board naming → sibling bo
 2. **More than one Key Screen → STOP and ask before enumerating** `Skill ได้ Key Screen มา N จอ — จอพวกนี้เกี่ยวกันแบบไหน` (blind runs yield near-identical boards), then act on the answer per `references/archetype-cases.md` §Several Key Screens.
 3. **Read `references/contract-and-runtime.md` §4–5 before the first Figma call** (20 KB response limit, trimmed JSON, Bridge for big boards); on every call paste the read scripts **verbatim** up to the `node self-check` line (the kit whole), edit only the values a step names.
 4. **Heading for Scaffold** (the user already asked for a board) — probe write access in the right file first: `if(figma.root.name!==F&&figma.fileKey!==F)throw 'wrong file';const n=figma.createRectangle();n.remove();` (F = file name on the Bridge, fileKey under use_figma — the kit's `guard()`). `wrong file` → re-target and probe again; any other throw = view-only → stop: `ไฟล์นี้ Skill แก้ไม่ได้ (สิทธิ์ดูอย่างเดียว) — ขอสิทธิ์แก้ไข หรือเอาแค่ Case List`.
-5. **Detect the project** in Project-index order (variables via `get_variable_defs` / `boundVariables`) against each `projects/<name>.md` §About / recognition; the user names it → skip. **Exact match only**; unsure counts as no match → generic Tier 1/2 + offer LEARN (header row), never guess. **The board follows the FLOW, not the screen's own DS**: a partner screen (other font / colors, no `❖ NEXT`) gets the flow's board style; variables disagree with the naming → go with the flow, say so in the Phase 3 header, G1 confirms.
+5. **Detect the project** in Project-index order (variables via `get_variable_defs` / `boundVariables`) against each `projects/<name>.md` §About / recognition; the user names it → skip. **Exact match only**; unsure counts as no match → generic Tier 1/2 (header row), never guess. **The board follows the FLOW, not the screen's own DS**: a partner screen (other font / colors, no `❖ NEXT`) gets the flow's board style; variables disagree with the naming → go with the flow, say so in the Phase 3 header, G1 confirms.
 6. Read `projects/<name>.md` **in full**; other files when a step says.
 
 ### Phase 1 — Profile (nothing sent yet)
@@ -89,7 +90,7 @@ Read the signals in this order: **screen / section / board naming → sibling bo
 ### Phase 2 — Enumerate (internal, nothing printed)
 1. **First, read `projects/<name>.md` §Screen facts** and pre-bucket its rows for this screen (and `*` rows whose condition holds in THIS flow): a `*` row whose reason is "covered by the flow's shared board" → ✓ มีแล้ว, once Phase 1 found that board in THIS flow · a row whose component is not on screen → skip (step 2 leaves it out) · every other row → **⊘ with the stored reason**.
 2. Pull from `case-library.md` + `archetype-cases.md`: **L1** archetype states + FigJam Screen group + the 9 axes · **L2** the **whole pack** of each component found + chained packs (Date Picker → Calendar / Roller) · **Tier 2** templates the flow uses (parameterized) · **Tier 3** from the project file. **Multiply** only along axes the project file declares (device / language / branch / partner / stage), never the full cartesian. A pack whose component is not on screen is neither pulled nor listed.
-3. **Copy captions verbatim** (GUARD) — a library or Tier-3 Case keeps its `id` and caption character for character; never re-word, translate, shorten or merge. Components by the team's names (component → category map), never your own. Row ids derived per the library, never invented. New situation → mint a Tier-3 id per `case-library.md` §Enumeration guards → pre-build question; recurring → propose a library addition.
+3. **Copy captions verbatim** (GUARD) — a library or Tier-3 Case keeps its `id` and caption character for character; never re-word, translate, shorten or merge. Components by the team's names (component → category map), never your own. Row ids derived per the library, never invented. New situation → mint a Tier-3 id per `case-library.md` §Enumeration guards → pre-build question.
 4. **Walk every row into exactly one bucket** (GUARD: an unbucketed row is a dropped Case — never skip silently): ✓ exists (this base's board, the flow's shared board, or `screen/default` when the base is that state) · ✗ missing · ⊘ N/A + a reason you can point at (visible on screen — no list, no money input — or a §Screen facts row; `case-library.md` §Enumeration guards). A **business-assumption** Case ("this list is never empty") is ✗ + a pre-build question (`⚠️ ข้อ N`), never ⊘. **Business values** (fees, limits) come from the brief, else `⚠️ ยืนยันค่า` on the caption — never invent numbers.
 5. **Assign Priority** (internal — stamps only) per `case-library.md` §Priority.
 6. **Number ✗ rows in board reading order** — group by group, top→bottom, then left→right (`1..k` per Group where the project restarts, e.g. CLICX); GUARD: never by priority. Keep the Case# ↔ caseId map for the run (stamps + G5).
@@ -134,7 +135,7 @@ Confirm ก่อนสร้าง Permutation Board — 4 ข้อ (Skill ถ
 
 Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Payment" กว้าง 4 จอ (หรือแถบรวมของ flow — ข้อ 4)
 ```
-- **Header** = the opening line + table `Skill อ่านได้ว่า | ผลต่อ Case`, one conclusion per row, never evidence; omit rows that don't apply: screen type in Thai (Archetype) · Components by the team's names · project only if from the flow; none matched → `ยังไม่รู้จักโปรเจคนี้ | ใช้ Case Library กลาง — สอน Skill รู้จักโปรเจคนี้ได้ (LEARN)` · Permutation Board status · the shared board's Common Cases (rows go in ตัดออก) · unmapped layers → `ถามในข้อ 1`.
+- **Header** = the opening line + table `Skill อ่านได้ว่า | ผลต่อ Case`, one conclusion per row, never evidence; omit rows that don't apply: screen type in Thai (Archetype) · Components by the team's names · project only if from the flow; none matched → `ยังไม่รู้จักโปรเจคนี้ | ใช้ Case Library กลาง — ทำได้ถึง Case List` · Permutation Board status · the shared board's Common Cases (rows go in ตัดออก) · unmapped layers → `ถามในข้อ 1`.
 - **Section titles** = the example's, with your numbers (N in the summary = rows in the Case table).
 - **Case table** = every ✗ row, numbered per Phase 2 step 6; `Group` = the Group titles + order of the nearest sibling Permutation Board in THIS flow (scan-cases `groups`; else the project file's categories in file order), never a board on another page; ⚠️ tags as in §How to talk. GUARD: print every ✗ row — never "…" or "and N more".
 - **ตัดออก** = every ✓ and ⊘ row, one table row per reason, each reason starting `มีแล้ว` or `ใช้กับจอนี้ไม่ได้`; Cases by their library EN name. GUARD: **a pulled pack never disappears** — this is the coverage check; the user can still object. A §Screen facts row whose reason starts `user said:` reads `ใช้กับจอนี้ไม่ได้ — ผู้ใช้ Skill บอกไว้ <วันที่> ว่า…`; any other ⊘ row `ใช้กับจอนี้ไม่ได้ — <reason in Thai>`.
@@ -148,17 +149,17 @@ Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Pay
 | ② | each pending Case, one box each | `ใส่ (แนะนำ)` · `ตัดออก` |
 | ③ | CTA target | the likely next screen `(แนะนำ)` · other screens in the flow · `ยังไม่รู้ — ติด ⚠️ ยืนยัน target ไว้` |
 | ④ | placement — only with a real choice | each place + its trade-off, Skill's pick `(แนะนำ)` |
-| ⑤ | `พร้อมสร้าง Permutation Board ไหม` | `สร้าง Permutation Board เลย (แนะนำ)` · `เอาแค่ Case List` · `ขอปรับเอง` — no project matched: `เอาแค่ Case List (แนะนำ)` · `สอน Skill รู้จักโปรเจคนี้ (LEARN)` |
+| ⑤ | `พร้อมสร้าง Permutation Board ไหม` | `สร้าง Permutation Board เลย (แนะนำ)` · `เอาแค่ Case List` · `ขอปรับเอง` — no project matched: ask `ใช้ Case List นี้ไหม` · `ใช้ได้ (แนะนำ)` · `ขอปรับเอง` |
 
-**Nothing is written to Figma before box ⑤ says build.** Any change — a box ② cut, or `ขอปรับเอง` (apply the user's trims / adds / reorders, then ask ⑤ again) → renumber in board reading order → show the table again. `เอาแค่ Case List` → stop (Phase 5 step 5 still applies to box-① answers).
-- **A cut is just a cut**: drop it for this run. Never offer to record it, never ask which kind of cut. Only when the user says so ("จดไว้" · "จอนี้ไม่มีทางมี…" · "เป็นกฎของจอ") append screen · caseId · `user said: <reason>` · date to `projects/<name>.md` §Screen facts, then confirm in one line: `จดไว้แล้ว — รอบหน้า Skill จะไม่เสนอ <Case> บนจอนี้`.
+**Nothing is written to Figma before box ⑤ says build.** Any change — a box ② cut, or `ขอปรับเอง` (apply the user's trims / adds / reorders, then ask ⑤ again) → renumber in board reading order → show the table again. `เอาแค่ Case List` → stop.
+- **A cut is just a cut**: drop it for this run. Never offer to record it, never ask which kind of cut.
 - **Non-interactive run** (no way to ask): print the Phase 3 message (Confirm table included), or the one box if the run stopped earlier, then **STOP**: nothing after; never scaffold on assumptions.
 
 ### Phase 4 — Scaffold
 1. **Pass G0, then harvest (G1), every build** (GUARD: guessed styles got pilots rejected twice):
    - No write probe in Phase 0 → run Phase 0 step 4 now.
    - Run `scripts/harvest-board.js` once (set `BOARD_HINT`, + `SCREEN_W` for a non-phone project) on the board `references/board-layout-rules.md` §Hard rule picks.
-   - Harvest differs from the project file → follow it, record the variant per `references/board-layout-rules.md` §Hard rule step 3 (what to capture: §What the harvest must capture).
+   - Harvest differs from the project file → follow the harvest for this board (what to capture: `references/board-layout-rules.md` §What the harvest must capture).
    - Count the base's nodes as `verify-board.js` does → G5 `expectedBaseNodes`: `let c=0;(function w(n){c++;if('children' in n)n.children.forEach(w)})(base)`.
 2. **Compare the confirmed set with sibling boards** (sibling-duplicate test: `board-layout-rules.md` §Scaffold stops); it fires → **stop and ask** `Case ชุดนี้เกือบเหมือน Permutation Board ของจอ "…" — ยังสร้างต่อไหม`; cannot compare → never pass silently.
 3. **Place the board** where box ④ chose, else in the base's **direct parent SECTION** (its Connector Line too). GUARD: **no room (test: `board-layout-rules.md` §Scaffold stops) → STOP and ask** `ใน Section "…" ที่ว่างไม่พอสำหรับ Permutation Board กว้าง N จอ — วางที่ไหนดี` — never squeeze, resize the team's section, or relocate silently.
@@ -174,12 +175,11 @@ Permutation Board จะวางใต้ Key Screen ใน Section "Revamp Pay
 🔗 figma.com/design/…?node-id=…
 ```
 4. Add only the lines that apply, worded as in `board-layout-rules.md` §Scaffold stops: label style · sibling comparison · no links · Verify fails.
-5. After the run: add newly minted Tier-3 ids and newly answered component categories to `projects/<name>.md` (no project file yet → offer LEARN to keep them, with any จดไว้ rows).
 
 ---
 
 ## MODE: LEARN · MODE: AUDIT — read `references/learn-audit.md` in full first
-- **LEARN** — teach Skill a new project or refresh its layout (offered when no project matches); nothing is saved before the user confirms.
+- **LEARN** — for the maintaining team: a new project, or a changed layout. Runs only when asked for by name, never offered; ends in a draft file outside this folder.
 - **AUDIT** — re-scan one Permutation Board against today's Cases + fill progress (Phase 1 step 5, or on request).
 
 ## References (what each file holds; the steps above say when to open it)

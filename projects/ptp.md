@@ -119,9 +119,9 @@ FRAME 'Permutation:' / 'Permutation: <Name>'   [V · gap 0 · padding 0]  no fil
 | Link-account errors | 3 | Unable to link account · Incorrect OTP exceeds 3 times · Request OTP exceeds 3 times ⚠️ counts come from the brief |
 | Success CTA variants | 2 | Button `เสร็จสิ้น` · Button `ถัดไป` |
 
-## Screen facts (business rules per screen — grown only when the user says จดไว้)
+## Screen facts (business rules per screen — added by the maintaining team)
 > Phase 2 reads this FIRST and pre-buckets each row per SKILL.md Phase 2 step 1 (that step wins).
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
+> Pointer: the read-only GUARD in SKILL.md wins — a run reads these rows and never adds one; the maintaining team does.
 | Screen (name pattern) | Case (`caseId`) | Rule (why it can/can't happen) | Learned |
 |---|---|---|---|
 
