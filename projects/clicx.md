@@ -126,9 +126,9 @@ Boolean prop `Show Description#1:3` toggles the secondary line.
 | Home / hub | homepage animation background · image background · pocket widget · loan widget image |
 | Copy | strings are bound to **Frontitude keys** (e.g. `system.error.notification.loading`) |
 
-## Screen facts (business rules per screen — grown only when the user says จดไว้)
+## Screen facts (business rules per screen — added by the maintaining team)
 > Phase 2 reads this FIRST and pre-buckets each row per SKILL.md Phase 2 step 1 (that step wins). Rows below come from the team's notes on the boards.
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut.
+> Pointer: the read-only GUARD in SKILL.md wins — a run reads these rows and never adds one; the maintaining team does.
 | Screen (name pattern) | Case (`caseId`) | Rule | Learned |
 |---|---|---|---|
 | `home` / `home / intelligent hub` | `screen/empty` | เข้าหน้า Home ได้แปลว่ามีบัญชี savings แล้ว → empty ทั้งจอเกิดไม่ได้ (empty รายส่วน เช่น widget ว่าง ยังมีได้) | 2026-08-11 |

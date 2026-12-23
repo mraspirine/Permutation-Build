@@ -1,6 +1,6 @@
 # Project: <NAME> — permutation profile
 
-> LEARN mode fills this in by reading the project's existing permutation boards + FigJam. The user confirms before it is saved. `next.md` is a filled-in example to copy the shape from.
+> LEARN mode fills this in by reading the project's existing permutation boards + FigJam. It fills in a copy outside this folder; the maintaining team checks that draft and adds it here. `next.md` is a filled-in example to copy the shape from.
 
 ## About / recognition
 - Product: <name + platform>
@@ -54,9 +54,9 @@
 |---|---|---|
 | <pack> | <n> | <...> |
 
-## Screen facts (business rules per screen — grown only when the user says จดไว้)
+## Screen facts (business rules per screen — added by the maintaining team)
 > Phase 2 reads this FIRST and pre-buckets each row per SKILL.md Phase 2 step 1 (⊘ with the stored reason; a `*` row covered by the flow's shared board → ✓ มีแล้ว) before anything is proposed.
-> Pointer: SKILL.md Phase 3 "A cut is just a cut" wins — append a row only when the user says so themselves ("จดไว้" · "จอนี้ไม่มีทางมี…"); never ask about a cut. Pointer: such a row's reason starts `user said:` (SKILL.md Phase 3 ตัดออก picks its wording from that marker).
+> Pointer: the read-only GUARD in SKILL.md wins — a run reads these rows and never adds one; the maintaining team does. Pointer: such a row's reason starts `user said:` (SKILL.md Phase 3 ตัดออก picks its wording from that marker).
 | Screen (name pattern) | Case (`caseId`) | Rule (why it can/can't happen) | Learned |
 |---|---|---|---|
 | `<pattern>` | `<caseId>` | <business reason> | <date> |

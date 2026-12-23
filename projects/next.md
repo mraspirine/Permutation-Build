@@ -1,6 +1,6 @@
 # Project: NEXT (Krungthai NEXT) — permutation profile
 
-> Corrected against live boards (first harvest 2026-07-27). Keep updating as more boards are harvested.
+> Corrected against live boards (first harvest 2026-07-27). The maintaining team updates it as more boards are harvested.
 
 ## About / recognition
 - Product: Krungthai NEXT — Thai mobile banking (iOS-first)
@@ -67,7 +67,7 @@ FRAME 'Permutation_<full screen name>'   [V · gap 64 · padding 64 all round]  
   - **Variant (harvest 2026-09-29, board `…1.14.1_Payment` 438:377613):** that board uses **`Case #N` (with a space)** — still strict. Payment 29.1 Confirmation (512:115111) followed it
 
 ## Component → category (Phase 1, L2 detection)
-> Matches on **name patterns**. Component keys are more precise — add them here when known. No match = **flag as "unmapped", never guess**.
+> Matches on **name patterns**. Component keys are more precise — the maintaining team adds them here when known. No match = **flag as "unmapped", never guess**.
 
 | If instance.name matches | → category (pack in case-library) |
 |---|---|
@@ -112,8 +112,8 @@ FRAME 'Permutation_<full screen name>'   [V · gap 64 · padding 64 all round]  
 | Face liveness | 12+5+3 | error catalog · motion challenge · environment — **module: run on the eKYC screen itself** |
 
 ### Tier-3 ids already on boards — reuse id + caption **verbatim** (read back from the canvas 2026-09-21)
-> A Tier-3 case that recurs gets its row here the first time it is minted; the next board copies it. "On boards" names the FLOW too — another flow's screen with the same number has no board until it is built (Payment 29.1 got its own on 2026-09-29). The ids themselves are flow-agnostic: the same situation on another flow's screen reuses the id verbatim.
-> A pack above that has no id yet: mint `<pack in kebab-case>/<case in kebab-case>`, use it, and add the row here after the build.
+> A Tier-3 case that recurs has its row here (added by the maintaining team); the next board copies it. "On boards" names the FLOW too — another flow's screen with the same number has no board until it is built (Payment 29.1 got its own on 2026-09-29). The ids themselves are flow-agnostic: the same situation on another flow's screen reuses the id verbatim.
+> A pack above that has no id yet: mint `<pack in kebab-case>/<case in kebab-case>`, use it; the board's stamp keeps the id, and the maintaining team adds the row here.
 
 | id | caption (EN — TH) | on boards |
 |---|---|---|
