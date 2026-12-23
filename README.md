@@ -1,4 +1,4 @@
-# figma-permutation-build
+# permutation-board-builder
 
 Skill สำหรับ Claude Code ที่ช่วยตอบคำถามยอดฮิตก่อนส่งงาน: **"จอนี้ต้องมี state อะไรบ้าง ครบหรือยัง"**
 
@@ -17,10 +17,12 @@ Skill สำหรับ Claude Code ที่ช่วยตอบคำถา�
 ## ติดตั้ง
 
 ```bash
-cp -R figma-permutation-build ~/.claude/skills/
+cp -R permutation-board-builder ~/.claude/skills/
 ```
 
-เสร็จแล้วเรียกด้วย `/figma-permutation-build` หรือพิมพ์คุยปกติเลยก็ได้ เช่น
+เคยลงชื่อเดิม `figma-permutation-build` ไว้ ให้ลบโฟลเดอร์เดิมใน `~/.claude/skills/` ก่อน ไม่งั้นจะมี Skill ซ้ำกัน 2 ตัว
+
+เสร็จแล้วเรียกด้วย `/permutation-board-builder` หรือพิมพ์คุยปกติเลยก็ได้ เช่น
 "แตกเคสจอนี้หน่อย", "จอนี้ลืม state อะไรไหม", "ก่อนส่ง dev ขาดอะไร"
 
 ## ต้องมีอะไรบ้าง
@@ -36,7 +38,7 @@ cp -R figma-permutation-build ~/.claude/skills/
 
 1. ต่อ **Figma MCP ตัว official** ให้ Claude Code แล้วลองสั่ง "อ่านจอนี้ให้หน่อย" พร้อมลิงก์ Figma สักจอ — อ่านได้ = ผ่าน
 2. เปิดไฟล์ Figma ที่คุณ **แก้ไขได้** (ไฟล์ทดลองก็ได้) แล้วบอก Claude ว่า
-   "รัน `scripts/smoke-test.js` ของ figma-permutation-build กับไฟล์นี้"
+   "รัน `scripts/smoke-test.js` ของ permutation-board-builder กับไฟล์นี้"
 3. ผลที่ต้องได้:
 
 ```
@@ -76,7 +78,7 @@ cp -R figma-permutation-build ~/.claude/skills/
 ## ข้างในมีอะไร
 
 ```
-figma-permutation-build/
+permutation-board-builder/
 ├── SKILL.md                    ตัวคุมเกม: ลำดับงาน 6 เฟส (0–5), ด่าน 6 ด่าน, ข้อความที่ส่งคนรัน, กติกากลาง
 ├── README.md                   เอกสารฉบับนี้
 ├── CHANGELOG.md                บันทึกการเปลี่ยนแปลงที่มีผลต่อพฤติกรรม

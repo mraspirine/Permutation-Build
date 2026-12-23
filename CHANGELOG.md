@@ -1,9 +1,16 @@
-# Changelog — figma-permutation-build
+# Changelog — permutation-board-builder
 
 บันทึกทุกการเปลี่ยนแปลงที่มีผลต่อพฤติกรรมของ skill เรียงใหม่ → เก่า
 (การแก้ README/เอกสารอย่างเดียวไม่ลงในนี้)
 
 ---
+
+## 2026-12-23 — เปลี่ยนชื่อ Skill เป็น permutation-board-builder
+
+ที่มา: Review ขอให้ดูชื่อ Skill ใหม่ ให้อ่านแล้วรู้ว่าใช้ทำอะไร
+- ชื่อเดิม `figma-permutation-build` → `permutation-board-builder` · เรียกด้วย `/permutation-board-builder`
+- คนที่เคยลงชื่อเดิมไว้ ต้องลบโฟลเดอร์เดิมก่อนลงใหม่ (README §ติดตั้ง)
+- ไม่เปลี่ยน: ขั้นตอนและกฎทุกข้อ · สคริปต์ · stamp บน Permutation Board เดิม (`permBuild`) board เก่าใช้ต่อได้ · ชื่อ repo บน GitHub · รายการเก่าด้านล่างยังใช้ชื่อเดิม
 
 ## 2026-12-23 — ตอนใช้งาน Skill ไม่เขียนไฟล์ตัวเอง และไม่ชวนให้แก้ Skill
 
