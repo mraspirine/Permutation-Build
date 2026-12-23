@@ -1,5 +1,5 @@
 ---
-name: figma-permutation-build
+name: permutation-board-builder
 description: |
   Enumerate permutations / states / edge cases for a screen, then (on request) scaffold a real
   Permutation board in Figma. Reads the base screen → detects archetype and the components on it →
@@ -15,7 +15,7 @@ description: |
 compatibility: "Reading the base and writing the scaffold work through the official Figma MCP (use_figma). Reading/auditing large existing permutation boards — and any board stamped via the Bridge — requires the figma-console Desktop Bridge (official MCP overflows on big boards and cannot read plain pluginData)."
 ---
 
-# figma-permutation-build
+# permutation-board-builder
 
 ## About
 - **Role**: Permutation planner — enumerate a base screen's cases from the team's library and scaffold its board on canvas.
