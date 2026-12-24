@@ -11,8 +11,8 @@ description: |
   many are designed.
   Use when: "สร้าง permutation", "สร้าง permutation board", "ทำ permutation ของจอนี้",
   "วางโครง permutation board", "สร้าง board ตามโปรเจค", "build permutation board",
-  "เช็ค UI Case บน permutation board", "audit permutation board", "LEARN โปรเจคใหม่".
-compatibility: "Reading the base and writing the scaffold work through the official Figma MCP (use_figma). Reading/auditing large existing permutation boards — and any board stamped via the Bridge — requires the figma-console Desktop Bridge (official MCP overflows on big boards and cannot read plain pluginData)."
+  "เช็ค UI Case บน permutation board", "LEARN โปรเจคใหม่".
+compatibility: "Reading the base and writing the scaffold work through the official Figma MCP (use_figma). Reading/checking large existing permutation boards — and any board stamped via the Bridge — requires the figma-console Desktop Bridge (official MCP overflows on big boards and cannot read plain pluginData)."
 ---
 
 # permutation-board-builder
