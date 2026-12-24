@@ -5,6 +5,13 @@
 
 ---
 
+## 2026-12-24 — description เน้นการสร้าง Permutation Board ตามโปรเจค
+
+ที่มา: เจ้าของ Skill อยากให้เน้นเรื่องสร้าง board ตามสไตล์ของแต่ละโปรเจค กับ Case ที่เห็นบน UI
+- `SKILL.md` description และ Role เขียนใหม่ · README บทนำและตัวอย่างคำเรียกใช้ปรับตาม · คำเรียกใช้เหลือเฉพาะที่พูดถึง permutation / board และ LEARN
+- คำว่า AUDIT ที่ผู้ใช้เห็น (description · กล่องคำถามเมื่อจอมี board แล้ว · หัว Report · README) เปลี่ยนเป็น "เช็ค UI Case บน Permutation Board" เพราะ audit อ่านได้หลายความหมาย · เอาคำว่า audit ออกจากคำเรียกใช้และ `compatibility` ด้วย · ชื่อโหมดและชื่อไฟล์ข้างในเหมือนเดิม
+- ไม่เปลี่ยน: ขั้นตอนและกฎทุกข้อ · Case Library · สคริปต์
+
 ## 2026-12-23 — เปลี่ยนชื่อ Skill เป็น permutation-board-builder
 
 ที่มา: Review ขอให้ดูชื่อ Skill ใหม่ ให้อ่านแล้วรู้ว่าใช้ทำอะไร

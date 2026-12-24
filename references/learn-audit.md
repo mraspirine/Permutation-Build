@@ -25,7 +25,7 @@
    - **Fill progress** — count `status:"spec"` vs `"designed"` over the whole board, never split by Priority (designed = the cell holds real content beyond the Placeholder)
 4. Report in Thai, in exactly this shape; Cases by their library name, never by id. Example = the SKILL.md Phase 3 run, built with 14 Cases after the user cut MWA overdue + VAT (a cut is not persisted, so it returns as Missing), plus one Case the team added by hand:
 ```
-AUDIT Permutation Board "Permutation_…" — Case ที่ควรมี 15 · บน Permutation Board 15
+เช็ค UI Case บน Permutation Board "Permutation_…" — Case ที่ควรมี 15 · บน Permutation Board 15
 Missing 1 — มีในตาราง แต่ไม่มีบน Permutation Board: MWA overdue + VAT → เพิ่มให้ไหม
 Stale 1 — Key Screen ถูกแก้หลังสร้าง: Case#5 Fee charged → อัปเดต Description ให้ไหม
 Orphan 1 — มีบน Permutation Board แต่ไม่อยู่ในตาราง: Case#15 Biometric expired → แจ้งไว้เฉย ๆ ไม่ลบ
