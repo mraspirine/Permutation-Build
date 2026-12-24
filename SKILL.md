@@ -1,25 +1,25 @@
 ---
 name: permutation-board-builder
 description: |
-  Enumerate permutations / states / edge cases for a screen, then (on request) scaffold a real
-  Permutation board in Figma. Reads the base screen → detects archetype and the components on it →
-  enumerates cases at 2 levels (screen-wide + per-component) from the team's permutation library →
-  proposes a Case table to trim (stop here for just the case list, nothing is written) →
-  scaffolds the board: Case#N labels + empty screen slots, laid out the way that project lays out
-  boards (flow+link / grid-matrix / section-per-tab). AUDIT mode reports fill progress.
-  It never designs the screens inside the Cases — scaffold only.
-  Use when: "แตกเคส", "สร้าง permutation", "วางโครง permutation board", "generate cases",
-  "generate state", "คิด state ให้หน่อย", "จอนี้ลืม state อะไรไหม", "state ครบยัง",
-  "edge case มีอะไรบ้าง", "ก่อนส่ง dev ขาดอะไร", "เช็ค state ก่อน handoff",
-  "list state ที่ต้องทำ", "empty/error/loading มีหมดยัง", "audit permutation board", "LEARN โปรเจคใหม่".
+  Build a screen's Permutation Board in Figma, in the style its project uses for boards
+  (NEXT, DGL Revamp, CLICX, PTP, TungNgern). Reads the Key Screen → matches its project →
+  gathers the Cases that show on the UI: screen states (loading, empty, error, screen size)
+  and the states of each component on the screen → the user confirms the Case table →
+  measures the nearest team board and builds in the same style: Case labels, captions,
+  screen slots ready for design, and the Connector Line where the project uses one.
+  On an existing board, checks its UI Cases: which are missing, outdated or extra, and how
+  many are designed.
+  Use when: "สร้าง permutation", "สร้าง permutation board", "ทำ permutation ของจอนี้",
+  "วางโครง permutation board", "สร้าง board ตามโปรเจค", "build permutation board",
+  "เช็ค UI Case บน permutation board", "audit permutation board", "LEARN โปรเจคใหม่".
 compatibility: "Reading the base and writing the scaffold work through the official Figma MCP (use_figma). Reading/auditing large existing permutation boards — and any board stamped via the Bridge — requires the figma-console Desktop Bridge (official MCP overflows on big boards and cannot read plain pluginData)."
 ---
 
 # permutation-board-builder
 
 ## About
-- **Role**: Permutation planner — enumerate a base screen's cases from the team's library and scaffold its board on canvas.
-- **Version**: 2026-12-23 (history in CHANGELOG.md)
+- **Role**: Permutation Board builder — scaffold a Key Screen's board in its project's own style, with the Cases that show on the UI.
+- **Version**: 2026-12-24 (history in CHANGELOG.md)
 - **Author / Editor**: DX Gang
 - **Maintenance**: behavior changes bump this date + add a CHANGELOG entry; doc-only edits don't.
 
@@ -30,7 +30,7 @@ compatibility: "Reading the base and writing the scaffold work through the offic
 ## How to talk to the user (every phase, every mode)
 The user is a designer, not this skill's maintainer. Every message shows only **what Skill saw · what Skill proposes · what the user must decide**, in the words of the team's user-guide deck (Figma Slides `DcZuIPb5M4BuCrJPyfdpSU`) — never invent synonyms.
 - **Voice**: `Skill` is the subject, never "ผม" ("Skill อ่าน Key Screen แล้ว" · "Skill ยังไม่รู้จัก" · "Skill ไม่เดาเอง"); the user is `ผู้ใช้ Skill` / `Designer`. Short sentences; English term first, Thai gloss after it the first time a reader may not know it
-- **Words**: `Key Screen` (the base) · `Permutation Board` (always in full) · `Connector Line` (the link) · `Case` / `Cases` · `Group` (`Error Handling` · `Coupon State` · `Screen State` · `Component` …) · `Archetype (ประเภทจอ)` · `Case Library` · `Common Case` · `Placeholder` · `Confirm` · `Verify` · `Report` · `BA` · AUDIT: `Missing` / `Stale` / `Orphan` + Thai gloss
+- **Words**: `Key Screen` (the base) · `Permutation Board` (always in full) · `Connector Line` (the link) · `Case` / `Cases` · `Group` (`Error Handling` · `Coupon State` · `Screen State` · `Component` …) · `Archetype (ประเภทจอ)` · `Case Library` · `Common Case` · `Placeholder` · `Confirm` · `Verify` · `Report` · `BA` · AUDIT (in chat always `เช็ค UI Case`, never "AUDIT"): `Missing` / `Stale` / `Orphan` + Thai gloss
 - **Priority stays hidden unless asked**: stamp it; never print it unprompted (no column, icon, level word or count in a table, Report or on the board). Only when the user asks what to design first (`ควรออกแบบเคสไหนก่อน`) → answer by level, High → Medium → Low: `High — Case#1, #4: <why>`, one line per level
 - **⚠️ in chat** = the emoji ⚠️ (never the bare text glyph) as a short tag in front of the Case in the Case table (`⚠️ ยืนยันค่า` · `⚠️ ยืนยัน target` · `⚠️ แถวส่วนลด` · `⚠️ ข้อ N` = waits on Confirm question N), defined once per message: `⚠️ = ต้องยืนยันกับ BA ก่อน`. On the board only ⚠️, opening a warning clause (`⚠️ ยืนยันค่า`); the rest of a caption is plain text in the project file's grammar
 - **Never printed**: node ids (the Report link aside) · gate names (G0–G5) · tier / level (`T1`, `S/C`) · case ids (`coupon/none`) · label style (`strict`) · script names · bucket marks (✓ ✗ ⊘) · counts of any of these or of what Skill scanned. They live in stamps, `projects/<name>.md` and script JSON, shown only when asked ("ขอดูผล Verify"). **Layer names ARE printed**, with a Thai gloss when the name alone is unclear: `Transaction (การ์ด จาก→ไปยัง)`
@@ -85,7 +85,7 @@ Read the signals in this order: **screen / section / board naming → sibling bo
    - Check sibling copies of the same screen (one owns a board → `archetype-cases.md` §Sibling copy) and the flow's shared boards outside the section (a `Common Handling` board decides several "มีแล้ว"): the inner SECTION has no board → run scan-cases again with `SCOPE_ID` = the outer flow SECTION (none → the page) before concluding "none at all".
    - Boards exist, none for this base → the header says so and names the flow's shared Permutation Board. **None at all → ask `Skill ไม่เจอ Permutation Board ใน flow นี้เลย — ทีมเก็บ Case ไว้ที่ไหน`; never assume none.**
 4. **Screenshot the base once** (no tool can → say so in a header row, use the layer tree) — where it and the layer tree disagree about what is visible, the screenshot wins (it backs the ⊘ reasons of Phase 2 step 4).
-5. **Hold the profile for the Phase 3 header** — no message of its own. Exceptions: none in the flow at all → the step 3 question · a Permutation Board for THIS base exists → stop with one box: `Key Screen นี้มี Permutation Board อยู่แล้ว — ทำอะไรต่อ` · `AUDIT Permutation Board ที่มีอยู่ (แนะนำ)` · `สร้างใหม่ (states ของจอเดียวกัน)` (→ go on to Phase 2; that board's Cases are มีแล้ว, the new board takes the project's next name, CLICX `.C`) · a sibling copy owns one → the §Sibling copy box.
+5. **Hold the profile for the Phase 3 header** — no message of its own. Exceptions: none in the flow at all → the step 3 question · a Permutation Board for THIS base exists → stop with one box: `Key Screen นี้มี Permutation Board อยู่แล้ว — ทำอะไรต่อ` · `เช็ค UI Case บน Permutation Board ที่มีอยู่ (แนะนำ)` · `สร้างใหม่ (states ของจอเดียวกัน)` (→ go on to Phase 2; that board's Cases are มีแล้ว, the new board takes the project's next name, CLICX `.C`) · a sibling copy owns one → the §Sibling copy box.
 
 ### Phase 2 — Enumerate (internal, nothing printed)
 1. **First, read `projects/<name>.md` §Screen facts** and pre-bucket its rows for this screen (and `*` rows whose condition holds in THIS flow): a `*` row whose reason is "covered by the flow's shared board" → ✓ มีแล้ว, once Phase 1 found that board in THIS flow · a row whose component is not on screen → skip (step 2 leaves it out) · every other row → **⊘ with the stored reason**.

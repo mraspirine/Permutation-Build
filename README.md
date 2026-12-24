@@ -1,10 +1,10 @@
 # permutation-board-builder
 
-Skill สำหรับ Claude Code ที่ช่วยตอบคำถามยอดฮิตก่อนส่งงาน: **"จอนี้ต้องมี state อะไรบ้าง ครบหรือยัง"**
+Skill สำหรับ Claude Code ที่ช่วย**สร้าง Permutation Board ใน Figma ตามสไตล์ของแต่ละโปรเจค** พร้อม Case ที่เห็นบน UI ของจอนั้น
 
 วิธีใช้คือชี้จอใน Figma ให้มัน 1 จอ แล้วมันจะ:
 
-1. อ่านจอว่าเป็นจอแบบไหน มี component อะไรบ้าง
+1. อ่านจอว่าอยู่โปรเจคไหน เป็นจอแบบไหน มี component อะไรบ้าง
 2. แตกเคสให้ 2 ระดับ — เคสระดับจอ (loading / empty / error / จอเล็ก ฯลฯ) กับเคสของแต่ละ component ที่อยู่บนจอ (text field ก็มีชุดของมัน dropdown ก็มีชุดของมัน)
 3. สรุปเป็นตารางให้ดูก่อน ตัด/เพิ่มได้ — **อยากได้แค่ list เคสก็จบตรงนี้ ยังไม่มีอะไรถูกเขียนลงไฟล์**
 4. ถ้ายืนยัน มันถึงจะสร้าง Permutation Board บน canvas ให้ หน้าตาเหมือนที่ทีมทำเองทุกอย่าง
@@ -23,7 +23,7 @@ cp -R permutation-board-builder ~/.claude/skills/
 เคยลงชื่อเดิม `figma-permutation-build` ไว้ ให้ลบโฟลเดอร์เดิมใน `~/.claude/skills/` ก่อน ไม่งั้นจะมี Skill ซ้ำกัน 2 ตัว
 
 เสร็จแล้วเรียกด้วย `/permutation-board-builder` หรือพิมพ์คุยปกติเลยก็ได้ เช่น
-"แตกเคสจอนี้หน่อย", "จอนี้ลืม state อะไรไหม", "ก่อนส่ง dev ขาดอะไร"
+"สร้าง permutation board ของจอนี้", "วางโครง permutation board", "เช็ค UI Case บน permutation board"
 
 ## ต้องมีอะไรบ้าง
 
@@ -49,7 +49,7 @@ cp -R permutation-board-builder ~/.claude/skills/
 `write` ไม่ผ่าน = ไฟล์เป็น view-only · `guard` ไม่ผ่าน = ส่งชื่อ/คีย์ไฟล์ผิด (ข้อความ error บอกว่าต้องใช้อันไหน)
 
 > **figma-console Desktop Bridge ไม่จำเป็นสำหรับการเริ่มใช้** — ต้องใช้เมื่อ section มี board เยอะจนคำตอบจาก MCP ตัว official
-> ใหญ่เกิน (~20 KB แล้วจะ error) หรือเมื่อจะ AUDIT board รุ่นเก่าที่ stamp ไว้ผ่าน Bridge
+> ใหญ่เกิน (~20 KB แล้วจะ error) หรือเมื่อจะเช็ค UI Case บน board รุ่นเก่าที่ stamp ไว้ผ่าน Bridge
 
 ## ใช้งานอย่างเดียว ไม่แก้ไฟล์ Skill
 
@@ -70,7 +70,7 @@ cp -R permutation-board-builder ~/.claude/skills/
 
 ถ้ายังไม่เคยมี board เลยสักอัน มันจะถามคุณ ไม่เดาเอง
 
-> เรื่องจริงที่อยากให้รู้: 2 ใน 3 โปรเจคที่แถมมา (NEXT กับ DGL Revamp) อยู่**แอปเดียวกัน
+> เรื่องจริงที่อยากให้รู้: 2 ใน 5 โปรเจคที่แถมมา (NEXT กับ DGL Revamp) อยู่**แอปเดียวกัน
 > อยู่ไฟล์ Figma เดียวกันด้วยซ้ำ** แต่ board คนละสไตล์เลย — ฟอนต์ สี ระยะ รูปแบบ label
 > ระบบนับเลข ต่างหมด นี่แหละเหตุผลที่ skill ถูกบังคับให้ไปวัดของจริงก่อนสร้างทุกครั้ง (gate G1)
 > แทนที่จะเชื่อชื่อโปรเจค
@@ -88,7 +88,7 @@ permutation-board-builder/
 │   ├── board-layout-rules.md   กติกาการวาง board + checklist 10 ข้อตอนไปวัดของทีม
 │   │                           (ตั้งใจไม่มีตัวเลขของโปรเจคไหนอยู่ในไฟล์นี้เลย)
 │   ├── contract-and-runtime.md สัญญากลางของ board · stamp · label style · runtime · วิธีเขียนลง Figma
-│   └── learn-audit.md          โหมด LEARN (สอนโปรเจคใหม่ สำหรับทีมดูแล) + AUDIT (ตรวจ Permutation Board ที่มีอยู่ + ความคืบหน้า)
+│   └── learn-audit.md          โหมด LEARN (สอนโปรเจคใหม่ สำหรับทีมดูแล) + AUDIT (เช็ค UI Case บน Permutation Board ที่มีอยู่ + ความคืบหน้า)
 ├── projects/                   ความจริงของแต่ละโปรเจค
 │   ├── next.md                 NEXT — label แบบ strict, จอ 390×844
 │   ├── dgl.md                  DGL Revamp — อยู่แอปเดียวกับ NEXT แต่ board คนละสไตล์
@@ -136,7 +136,7 @@ permutation-board-builder/
 - ทุกอย่างถูกเขียน**ในกล่อง board เดียว** — อยากย้อนกลับก็ลบ board นั้นกับเส้น Connector Line ของมัน จบ
 - จอต้นทางไม่โดนแตะเลย (ขั้นตอนไหนก็ไม่ clone ด้วยซ้ำ) และ verify พิสูจน์ให้ดูด้วยการนับ node
 - ทุกก้อนโค้ดที่เขียนไฟล์มี guard เช็คชื่อไฟล์ (หรือ fileKey ถ้ารันผ่าน MCP ตัว official) ก่อน กันเขียนผิดไฟล์เวลา Figma สลับแท็บ
-- โหมด AUDIT เจอเคสแปลกปลอมจะแค่รายงาน **ไม่ลบของใครทิ้งเด็ดขาด**
+- ตอนเช็ค UI Case เจอเคสแปลกปลอมจะแค่รายงาน **ไม่ลบของใครทิ้งเด็ดขาด**
 
 ## รัน self-check ของสคริปต์
 
